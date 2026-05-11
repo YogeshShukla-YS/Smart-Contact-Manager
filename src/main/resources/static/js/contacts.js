@@ -48,10 +48,21 @@ async function loadContactdata(id) {
     console.log(data.name);
     document.querySelector("#contact_name").innerHTML = data.name;
     document.querySelector("#contact_email").innerHTML = data.email;
-    document.querySelector("#contact_image").src = data.picture;
     document.querySelector("#contact_address").innerHTML = data.address;
     document.querySelector("#contact_phone").innerHTML = data.phoneNumber;
     document.querySelector("#contact_about").innerHTML = data.description;
+
+      // Default image handling
+
+      const contactImage = document.querySelector("#contact_image");
+
+      if (contactImage) {
+          contactImage.src = data.picture || "/images/defaultimage.png";
+          contactImage.onerror = function () {
+              this.src = "/images/defaultimage.png";
+          };
+      }
+
     const contactFavorite = document.querySelector("#contact_favorite");
     if (data.favorite) {
       contactFavorite.innerHTML =
@@ -94,4 +105,24 @@ async function deleteContact(id) {
     }
   });
 }
-  
+
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("searchInput");
+  const searchField = document.getElementById("searchField");
+  const searchButton = document.getElementById("searchButton");
+
+  function toggleSearchButton() {
+      const hasText = searchInput.value.trim() !== "";
+      const hasField = searchField.value.trim() !== "";
+
+      // Button enable tabhi hoga jab field select ho
+      // aur input me text ho
+      searchButton.disabled = !(hasText && hasField);
+  }
+
+  searchInput.addEventListener("input", toggleSearchButton);
+  searchField.addEventListener("change", toggleSearchButton);
+
+  // Page load ke time check
+  toggleSearchButton();
+});

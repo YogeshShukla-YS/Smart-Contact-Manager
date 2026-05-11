@@ -19,7 +19,7 @@
       <div class="sm:pl-64 pt-20" style="height: 1000px">
         <div class="flex justify-center flex-col items-center">
           <h1 class="text-5xl">Search Results</h1>
-          <p data-th-text="${pageContact.totalElements}+' results found'"></p>
+          <p data-th-text="${pageContact != null ? pageContact.totalElements + ' results found' : '0 results found'}"></p>
         </div>
 
         <div class="contacts_container p-5">
@@ -76,6 +76,7 @@
                   />
                 </div>
                 <button
+                  id="searchButton"
                   type="submit"
                   class="px-3 py-2 bg-gray-800 text-white rounded"
                 >
@@ -84,7 +85,7 @@
               </div>
             </form>
             <table
-              data-th-if="${pageContact.totalElements>0}"
+            data-th-if="${pageContact != null and pageContact.totalElements > 0}"
               class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400"
             >
               <thead
@@ -107,13 +108,12 @@
                     scope="row"
                     class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white"
                   >
-                    <img
-                      onerror="this.src='https://static-00.iconduck.com/assets.00/profile-default-icon-2048x2045-u3j7s5nj.png'"
-                      class="w-10 h-10 rounded-full"
-                      data-th-src="@{*{picture}}"
-                      src="/docs/images/people/profile-picture-1.jpg"
-                      alt="Jese image"
-                    />
+                  <img
+                  data-th-src="@{*{picture}}"
+                  onerror="this.onerror=null; this.src='/images/default-.png';"
+                  class="w-10 h-10 rounded-full object-cover"
+                  alt="Profile Image"
+              />
                     <div class="ps-3">
                       <div
                         class="text-base font-semibold"
@@ -161,11 +161,11 @@
                   </td>
                 </tr>
               </tbody>
-            </table>
+          
 
             <!-- pagination component  -->
             <div
-              data-th-if="${pageContact.totalElements>0}"
+            data-th-if="${pageContact != null and pageContact.totalElements > 0}"
               class="pagination_container bg-white dark:bg-gray-800 p-5 text-center"
             >
               <nav aria-label="Page navigation example">

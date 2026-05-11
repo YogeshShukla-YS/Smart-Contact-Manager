@@ -41,6 +41,8 @@ public class Contact {
     @JsonIgnore
     private User user;
 
+    
+
     @OneToMany(mappedBy = "contact", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     private List<SocialLink> links = new ArrayList<>();
 

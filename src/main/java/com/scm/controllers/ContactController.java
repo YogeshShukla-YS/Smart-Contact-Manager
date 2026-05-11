@@ -270,4 +270,24 @@ public class ContactController {
         return "redirect:/user/contacts/view/" + contactId;
     }
 
+    // UserContactController.java
+
+    @GetMapping("/toggle-favorite/{contactId}")
+    public String toggleFavorite(@PathVariable String contactId) {
+
+        // Contact ko database se fetch karo
+        Contact contact = contactService.getById(contactId);
+
+        // Favorite status toggle karo
+        // true -> false
+        // false -> true
+        contact.setFavorite(!contact.isFavorite());
+
+        // Updated contact save karo
+        contactService.update(contact);
+
+        // Contacts page par wapas redirect
+        return "redirect:/user/contacts";
+    }
+
 }
