@@ -58,18 +58,18 @@ public class OAuthAuthenicationSuccessHandler implements AuthenticationSuccessHa
               user.setPassword("dummy");
               
 
-            if(authorizedClientRegistrationId.equalsIgnoreCase("google")){
+                        if(authorizedClientRegistrationId.equalsIgnoreCase("google")){
 
-                //google
-                //google attributes
+                            //google
+                            //google attributes
 
-                user.setEmail(oauthUser.getAttribute("email").toString());
-                user.setName(oauthUser.getAttribute("name").toString());
-                user.setProfilePic(oauthUser.getAttribute("picture").toString());
-                user.setProviderUserId(oauthUser.getName());
-                user.setProvider(Providers.GOOGLE);
-                user.setAbout("This account is created using Google");
-            }
+                            user.setEmail(oauthUser.getAttribute("email").toString());
+                            user.setName(oauthUser.getAttribute("name").toString());
+                            user.setProfilePic(oauthUser.getAttribute("picture").toString());
+                            user.setProviderUserId(oauthUser.getName());
+                            user.setProvider(Providers.GOOGLE);
+                            user.setAbout("This account is created using Google");
+                        }
             else if(authorizedClientRegistrationId.equalsIgnoreCase("github")){
 
                 //github

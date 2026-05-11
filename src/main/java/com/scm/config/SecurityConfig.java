@@ -91,6 +91,9 @@ public class SecurityConfig {
             .permitAll();
         });
 
+        
+
+
         //oauth configurations 
         http.oauth2Login(oauth -> {
             oauth.loginPage("/login");
