@@ -8,15 +8,17 @@
     class="h-full pt-16 px-3 py-4 overflow-y-auto bg-gray-50 dark:bg-gray-800"
   >
     <a
-      href="https://flowbite.com/"
+    data-th-href="@{/user/profile}"
       class="flex flex-col items-center ps-2.5 mb-8"
     >
     <img
-       onerror="this.onerror=null; this.src='https://flowbite.com/docs/images/logo.svg'"
-       th:src="@{${loggedInUser.profilePic}}"
-       class="h-16 me-3 sm:h-24 shadow-md rounded-full"
-       alt="Profile"
-     />
+   th:src="${#strings.isEmpty(loggedInUser.profilePic)
+            ? '/images/default.png'
+            : loggedInUser.profilePic}"
+   onerror="this.onerror=null; this.src='/images/default.png';"
+   class="h-16 me-3 sm:h-24 shadow-md rounded-full cursor-pointer"
+   alt="Profile"
+/>
 
 
       <span class="text-gray-500" data-th-text="${loggedInUser.name}"
@@ -97,7 +99,7 @@
       </li>
       <li>
         <a
-          href="#"
+        th:href="@{/user/dashboard}"
           class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
         >
           <svg
@@ -116,7 +118,7 @@
       </li>
       <li>
         <a
-          href="#"
+        th:href="@{/logout}"
           class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
         >
           <svg
@@ -139,7 +141,7 @@
       </li>
       <li>
         <a
-          href="#"
+        th:href="@{/contact}"
           class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group"
         >
           <svg

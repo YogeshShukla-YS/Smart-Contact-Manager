@@ -1,18 +1,164 @@
 <!DOCTYPE html>
-<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{})}">
-  <head>
-  
-    <title>
-      Services
-    </title>
-  </head>
-  <body>
-    <div id="content" class="max-w-3xl mx-auto text-center mt-10 px-4">
+<html lang="en"
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{})}">
+<head>
+    <title>Services | Smart Contact Manager</title>
+</head>
 
-      <h1 class="text-3xl font-bold text-black dark:text-gray-500">Welcome to Services Page</h1>
-      <h2>Services offered by SCM</h2>
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas dolore assumenda rerum harum mollitia incidunt nesciunt dignissimos esse dicta reprehenderit quam, quisquam aspernatur enim consequatur accusamus, minima alias odit ducimus.</p>
+<body>
+<div id="content">
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-24">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6 animate__animated animate__fadeInDown">
+                Our Services
+            </h1>
+            <p class="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed animate__animated animate__fadeInUp">
+                Powerful features to help you manage, organize, and secure your
+                contacts with ease.
+            </p>
+        </div>
     </section>
 
-  </body>
+    <!-- Services Cards -->
+    <section class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+              
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="text-blue-600 text-5xl mb-6">
+                        <i class="fas fa-address-book"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                        Contact Management
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Add, update, delete, and organize all your contacts in one
+                        simple and user-friendly dashboard.
+                    </p>
+                </div>
+
+            
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="text-green-600 text-5xl mb-6">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                        Secure Storage
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Your data is protected with strong authentication and secure
+                        cloud storage.
+                    </p>
+                </div>
+
+               
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="text-purple-600 text-5xl mb-6">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                        Smart Search
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Instantly find contacts using name, email, phone number,
+                        or keywords.
+                    </p>
+                </div>
+
+              
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="text-red-600 text-5xl mb-6">
+                        <i class="fas fa-file-export"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                        Export Contacts
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Download your contact list in CSV format for backup and sharing.
+                    </p>
+                </div>
+
+                
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="text-yellow-500 text-5xl mb-6">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                        Cloud Access
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Access your contacts anytime, anywhere, from any device.
+                    </p>
+                </div>
+
+                
+                <div class="bg-white dark:bg-gray-800 rounded-3xl shadow-lg p-8 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="text-indigo-600 text-5xl mb-6">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+                        Google Login
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        Sign in securely using your Google account with one click.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="py-20 bg-white dark:bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+
+                <div>
+                    <h3 class="text-4xl font-extrabold text-blue-600">10K+</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Users</p>
+                </div>
+
+                <div>
+                    <h3 class="text-4xl font-extrabold text-green-600">1M+</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Contacts Managed</p>
+                </div>
+
+                <div>
+                    <h3 class="text-4xl font-extrabold text-purple-600">99.9%</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Uptime</p>
+                </div>
+
+                <div>
+                    <h3 class="text-4xl font-extrabold text-red-600">24/7</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mt-2">Availability</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="bg-blue-600 text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Start Managing Your Contacts Today
+            </h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">
+                Join thousands of users who trust Smart Contact Manager to keep
+                their contacts organized and secure.
+            </p>
+
+            <a th:href="@{/register}"
+               class="inline-block bg-white text-blue-600 px-10 py-4 rounded-full text-xl font-semibold hover:bg-gray-100 transition duration-300 shadow-lg">
+                Create Free Account
+            </a>
+        </div>
+    </section>
+
+</div>
+</body>
 </html>
