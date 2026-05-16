@@ -22,7 +22,7 @@ public class EmailServiceImpl implements EmailService {
         message.setTo(to);
         message.setSubject(subject);
         message.setText(body);
-        message.setFrom("scm@demomailtrap.co");
+        message.setFrom("shuklayogesh006@gmail.com");
         eMailSender.send(message);
 
     }

@@ -1,5 +1,7 @@
 package com.scm.controllers;
 
+import java.util.UUID;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,45 +19,39 @@ import jakarta.servlet.http.HttpSession;
 @RequestMapping("/auth")
 public class AuthController {
 
-    // verify email
-
     @Autowired
     private UserRepo userRepo;
 
     @GetMapping("/verify-email")
     public String verifyEmail(
-            @RequestParam("token") String token, HttpSession session) {
+            @RequestParam("token") String token,
+            HttpSession session) {
 
+        // Token ke basis par user find karo
         User user = userRepo.findByEmailToken(token).orElse(null);
 
+        // Agar user mil gaya
         if (user != null) {
-            // user fetch hua hai :: process karna hai
-
-            if (user.getEmail().equals(token)) {
-                user.setEmailVerified(true);
-                user.setEnabled(true);
-                userRepo.save(user);
-                session.setAttribute("message", Message.builder()
-                        .type(MessageType.green)
-                        .content("You email is verified. Now you can login  ")
-                        .build());
-                return "success_page";
-            }
-
+            user.setEmailVerified(true);
+            user.setEnabled(true);
+            user.setEmailToken(null);
+        
+            userRepo.save(user);
+        
             session.setAttribute("message", Message.builder()
-                    .type(MessageType.red)
-                    .content("Email not verified ! Token is not associated with user .")
+                    .type(MessageType.green)
+                    .content("Your email is verified. Now you can login.")
                     .build());
-            return "error_page";
-
+        
+            return "success_page";
         }
 
+        // Invalid token
         session.setAttribute("message", Message.builder()
                 .type(MessageType.red)
-                .content("Email not verified ! Token is not associated with user .")
+                .content("Email not verified! Invalid or expired token.")
                 .build());
 
         return "error_page";
     }
-
 }

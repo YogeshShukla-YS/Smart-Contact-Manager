@@ -52,7 +52,7 @@ public class UserServiceImpl implements UserService {
             user.setProfilePic("/images/default.png");
             // Aap yahan apna local path bhi de sakte hain: "/images/default_user.png"
         }
-        user.setEnabled(true);
+        user.setEnabled(false);
         logger.info(user.getProvider().toString());
         String emailToken = UUID.randomUUID().toString();
         user.setEmailToken(emailToken);

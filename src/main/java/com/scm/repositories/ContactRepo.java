@@ -28,4 +28,12 @@ public interface ContactRepo extends JpaRepository<Contact, String> {
 
     Page<Contact> findByUserAndPhoneNumberContaining(User user, String phonekeyword, Pageable pageable);
 
+     // Spring Data JPA automatically query generate karega
+
+     long countByUser(User user);
+
+     // Favorite contacts count (optional)
+ 
+     long countByUserAndFavoriteTrue(User user);
+
 }

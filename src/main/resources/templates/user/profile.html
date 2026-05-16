@@ -1,51 +1,237 @@
 <!DOCTYPE html>
-<html
-  lang="en"
-  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
->
-  <head>
-    <title th:text="${loggedInUser != null ? loggedInUser.name : 'Guest'}">
-      Profile Page
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+  <title th:text="${loggedInUser != null ? loggedInUser.name + ' | Profile' : 'Profile Page'}">
+    Profile Page
   </title>
-  </head>
-  <body>
-    <div id="content">
-      <!-- sidebar -->
+</head>
 
-      <!-- user is logged in : sidebar -->
+<body>
+  <div id="content">
 
-      <div th:if="${loggedInUser}">
-        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+    <!-- Sidebar -->
+    <div th:if="${loggedInUser}">
+      <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+    </div>
+
+
+    <!-- Main Content Wrapper -->
+
+<div class="sm:pl-64 pt-20 px-4 pb-6">
+
+  <div class="flex justify-center">
+
+    
+
+    <!-- Smaller Profile Card -->
+
+    <div
+
+      class="w-full max-w-3xl bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden"
+
+    >
+
+      
+
+      <!-- Compact Header -->
+
+      <div class="relative h-16 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600">
+
+        
+
+        <!-- Smaller Profile Image -->
+
+        <img
+
+          th:src="${#strings.isEmpty(loggedInUser.profilePic)
+
+                   ? '/images/defaultimage.png'
+
+                   : loggedInUser.profilePic}"
+
+          onerror="this.onerror=null; this.src='/images/defaultimage.png';"
+
+          alt="Profile Image"
+
+          class="absolute left-1/2 top-full -translate-x-1/2 -translate-y-1/2
+
+                 w-16 h-16 rounded-full border-4 border-white
+
+                 shadow-lg object-cover bg-white"
+
+        />
+
       </div>
 
-      <div class="sm:pl-64 pt-20" style="height: 1000px">
-        <div class="flex items-center justify-center md:pt-32 flex-col">
-          <!--  profie card -->
-          <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-2xl w-full">
-            <div class="flex flex-col items-center">
-              <img
-              th:src="${#strings.isEmpty(loggedInUser.profilePic)
-                       ? '/images/default.png'
-                       : loggedInUser.profilePic}"
-              onerror="this.onerror=null; this.src='/images/default.png';"
-              class="w-32 h-32 rounded-full object-cover"
-              alt="Profile Image"
-          />
-                <h2 class="text-2xl font-semibold mb-2" data-th-text=${loggedInUser.name}>User Name</h2>
-                <p class="text-gray-600 mb-2" data-th-text="${loggedInUser.email}">user.email@example.com</p>
-                <p class="text-gray-600 mb-2" data-th-text="${loggedInUser.phoneNumber}">123-456-7890</p>
-                <p class="text-gray-600 mb-4 text-center" data-th-text="${loggedInUser.about}">About the user...</p>
-                <div class="w-full flex justify-between">
-                    <p class="text-sm text-gray-500">Email Verified: <span class="font-medium text-gray-700" id="email-verified" data-th-text="${loggedInUser.emailVerified ? 'YES':'NO'}">No</span></p>
-                    <p class="text-sm text-gray-500">Phone Verified: <span class="font-medium text-gray-700" id="phone-verified" data-th-text="${loggedInUser.phoneVerified ? 'YES':'NO'}">No</span></p>
+      <!-- Compact Content -->
+
+      <div class="px-6 pt-10 pb-6">
+
+        
+
+        <!-- Name Section -->
+
+        <div class="text-center mb-4">
+
+          <h1
+
+            class="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-white"
+
+            th:text="${loggedInUser.name}"
+
+          >
+
+            User Name
+
+          </h1>
+
+          <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+
+            Smart Contact Manager User
+
+          </p>
+
+        </div>
+
+            <!-- Contact Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+
+              <!-- Email -->
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 flex items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-500 dark:text-gray-300">
+                      Email Address
+                    </p>
+                    <p class="font-semibold text-gray-800 dark:text-white break-all" th:text="${loggedInUser.email}">
+                      user@example.com
+                    </p>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-5 shadow-sm">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 flex items-center justify-center rounded-full bg-green-100 text-green-600">
+                    <i class="fa-solid fa-phone text-xl"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm text-gray-500 dark:text-gray-300">
+                      Phone Number
+                    </p>
+                    <p class="font-semibold text-gray-800 dark:text-white"
+                      th:text="${loggedInUser.phoneNumber != null ? loggedInUser.phoneNumber : 'Not Provided'}">
+                      Not Provided
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <!-- About Section -->
+            <div class="mt-8 bg-gray-50 dark:bg-gray-700 rounded-2xl p-6 shadow-sm">
+              <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">
+                <i class="fa-solid fa-user mr-2 text-indigo-500"></i>
+                About Me
+              </h3>
+              <p class="text-gray-600 dark:text-gray-300 leading-relaxed"
+                th:text="${loggedInUser.about != null ? loggedInUser.about : 'No description available.'}">
+                About the user...
+              </p>
+            </div>
+
+            <!-- Verification Status -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+
+              <!-- Email Verification -->
+              <div class="rounded-2xl p-5 shadow-sm border-l-4" th:classappend="${loggedInUser.emailVerified}
+                                ? ' border-green-500 bg-green-50 dark:bg-green-900/20'
+                                : ' border-red-500 bg-red-50 dark:bg-red-900/20'">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-700 dark:text-gray-200">
+                    Email Verification
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-sm font-semibold" th:classappend="${loggedInUser.emailVerified}
+                                        ? ' bg-green-100 text-green-700'
+                                        : ' bg-red-100 text-red-700'"
+                    th:text="${loggedInUser.emailVerified ? 'Verified' : 'Not Verified'}">
+                    Verified
+                  </span>
+                </div>
+              </div>
+
+              <!-- Phone Verification -->
+              <div class="rounded-2xl p-5 shadow-sm border-l-4" th:classappend="${loggedInUser.phoneVerified}
+                                ? ' border-green-500 bg-green-50 dark:bg-green-900/20'
+                                : ' border-red-500 bg-red-50 dark:bg-red-900/20'">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-700 dark:text-gray-200">
+                    Phone Verification
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-sm font-semibold" th:classappend="${loggedInUser.phoneVerified}
+                                        ? ' bg-green-100 text-green-700'
+                                        : ' bg-red-100 text-red-700'"
+                    th:text="${loggedInUser.phoneVerified ? 'Verified' : 'Not Verified'}">
+                    Not Verified
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+
+              <!-- Login Provider -->
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-5 shadow-sm">
+                <p class="text-sm text-gray-500 dark:text-gray-300">
+                  Login Provider
+                </p>
+                <p class="font-semibold text-gray-800 dark:text-white uppercase" th:text="${loggedInUser.provider}">
+                  GOOGLE
+                </p>
+              </div>
+
+              <!-- User ID -->
+              <div class="bg-gray-50 dark:bg-gray-700 rounded-2xl p-5 shadow-sm">
+                <p class="text-sm text-gray-500 dark:text-gray-300">
+                  User ID
+                </p>
+                <p class="font-semibold text-gray-800 dark:text-white break-all" th:text="${loggedInUser.userId}">
+                  UUID
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mt-10">
+
+              <a href="/user/dashboard"
+                class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-md transition duration-300">
+                <i class="fa-solid fa-chart-line mr-2"></i>
+                Dashboard
+              </a>
+
+              <a href="/user/contacts"
+                class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl shadow-md transition duration-300">
+                <i class="fa-solid fa-address-book mr-2"></i>
+                My Contacts
+              </a>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <script>
-      console.log("this is profile page");
-    </script>
-  </body>
+  <script>
+    console.log("This is profile page");
+  </script>
+</body>
+
 </html>

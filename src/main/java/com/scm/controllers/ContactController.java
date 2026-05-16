@@ -266,8 +266,9 @@ public class ContactController {
         logger.info("updated contact {}", updateCon);
 
         model.addAttribute("message", Message.builder().content("Contact Updated !!").type(MessageType.green).build());
+        // Last line ko replace karo:
 
-        return "redirect:/user/contacts/view/" + contactId;
+        return "redirect:/user/contacts";
     }
 
     // UserContactController.java

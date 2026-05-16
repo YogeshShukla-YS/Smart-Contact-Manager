@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.scm.entities.User;
+import com.scm.helpers.Helper;
+import com.scm.services.ContactService;
 import com.scm.services.UserService;
 
 @Controller
@@ -21,11 +23,20 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    // user dashbaord page
+    @Autowired
+    private ContactService contactService;
 
-    @RequestMapping(value = "/dashboard")
-    public String userDashboard() {
-        System.out.println("User dashboard");
+    // use dashboard
+    @GetMapping("/dashboard")
+    public String userDashboard(Model model, Authentication authentication) {
+    
+        String email = Helper.getEmailOfLoggedInUser(authentication);
+        User user = userService.getUserByEmail(email);
+    
+        model.addAttribute("loggedInUser", user);
+        model.addAttribute("totalContacts", contactService.getContactCountByUser(user));
+        model.addAttribute("favoriteContacts", contactService.getFavoriteContactCountByUser(user));
+    
         return "user/dashboard";
     }
 

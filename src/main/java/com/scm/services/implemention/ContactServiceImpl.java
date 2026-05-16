@@ -109,5 +109,14 @@ public class ContactServiceImpl implements ContactService
         var pageable = PageRequest.of(page, size, sort);
         return contactRepo.findByUserAndPhoneNumberContaining(user, phoneNumberKeyword, pageable);
     }
+    @Override
+    public long getContactCountByUser(User user) {
+        return contactRepo.countByUser(user);
+    }
+    
+    @Override
+    public long getFavoriteContactCountByUser(User user) {
+        return contactRepo.countByUserAndFavoriteTrue(user);
+    }
 
 }

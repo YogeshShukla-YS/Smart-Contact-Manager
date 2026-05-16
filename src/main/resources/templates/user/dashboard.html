@@ -3,34 +3,221 @@
   lang="en"
   th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
 >
-  <head>
-    <title data-th-text="${loggedInUser.name}+' |  Dashboard'">
-      Profile Page
-    </title>
-  </head>
-  <body>
-    <div id="content">
-      <!-- sidebar -->
+<head>
+  <title>Dashboard</title>
+</head>
+<body>
+<div id="content">
 
-      <!-- user is logged in : sidebar -->
+  <!-- Sidebar -->
+  <div th:if="${loggedInUser}">
+    <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+  </div>
 
-      <div th:if="${loggedInUser}">
-        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+  <div class="sm:pl-72 min-h-screen bg-gray-100 dark:bg-gray-900 pt-28 sm:pt-36 transition-all duration-300 relative z-10">
+
+    <div class="px-4 sm:px-6 lg:px-8 pb-8 max-w-7xl mx-auto w-full">
+  
+      <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600
+      rounded-3xl shadow-2xl p-6 md:p-8 text-white relative overflow-hidden mt-2">
+
+<div class="relative flex items-center justify-center min-h-[180px]">
+
+  <!-- Centered Text -->
+  <div class="text-center">
+      <h1 class="text-2xl md:text-4xl font-extrabold mb-3 leading-tight">
+          Welcome,
+          <span th:text="${loggedInUser.name}">YogeshShukla-YS</span>
+      </h1>
+
+      <p class="text-blue-100 text-lg md:text-2xl">
+          Manage your contacts efficiently and stay organized.
+      </p>
+  </div>
+
+  <!-- Right Side Profile Image -->
+  <img
+      th:src="${#strings.isEmpty(loggedInUser.profilePic)
+               ? '/images/defaultimage.png'
+               : loggedInUser.profilePic}"
+      onerror="this.onerror=null; this.src='/images/defaultimage.png';"
+      class="absolute right-6 md:right-10 top-1/2 -translate-y-1/2
+             w-20 h-20 md:w-32 md:h-32
+             rounded-full border-4 border-white shadow-xl object-cover"
+      alt="Profile Image"
+  />
+</div>
+</div>
+  
+
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
+      <!-- Total Contacts -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Total Contacts</p>
+            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mt-2"
+                th:text="${totalContacts != null ? totalContacts : 0}">0</h2>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center">
+            <i class="fa-solid fa-address-book text-blue-600 text-2xl"></i>
+          </div>
+        </div>
       </div>
 
-      <div class="sm:pl-64" style="height: 1000px">
-        <div class="flex justify-center flex-col items-center">
-          <h1 class="text-5xl">Welcome to Dashbaord page</h1>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Consequatur, ratione!
-          </p>
+      <!-- Favorite Contacts -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Favorites</p>
+            <h2 class="text-3xl font-bold text-gray-800 dark:text-white mt-2"
+                th:text="${favoriteContacts != null ? favoriteContacts : 0}">0</h2>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-yellow-100 flex items-center justify-center">
+            <i class="fa-solid fa-star text-yellow-500 text-2xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email Verified -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Email Status</p>
+            <h2 class="text-2xl font-bold mt-2"
+                th:classappend="${loggedInUser.emailVerified} ? 'text-green-600' : 'text-red-600'"
+                th:text="${loggedInUser.emailVerified ? 'Verified' : 'Pending'}">
+              Verified
+            </h2>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center">
+            <i class="fa-solid fa-envelope-circle-check text-green-600 text-2xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Provider -->
+      <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Login Provider</p>
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mt-2 uppercase"
+                th:text="${loggedInUser.provider}">
+              SELF
+            </h2>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center">
+            <i class="fa-solid fa-user-shield text-purple-600 text-2xl"></i>
+          </div>
         </div>
       </div>
     </div>
 
-    <script>
-      console.log("this is profile page");
-    </script>
-  </body>
+    <!-- Quick Actions -->
+    <div class="mt-8 bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-6">      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Quick Actions</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <a th:href="@{/user/contacts/add}"
+           class="group bg-blue-600 hover:bg-blue-700 text-white rounded-2xl p-5 text-center shadow-lg transition duration-300 hover:scale-105">
+          <i class="fa-solid fa-user-plus text-3xl mb-3"></i>
+          <p class="font-semibold">Add Contact</p>
+        </a>
+
+        <a th:href="@{/user/contacts}"
+           class="group bg-green-600 hover:bg-green-700 text-white rounded-2xl p-5 text-center shadow-lg transition duration-300 hover:scale-105">
+          <i class="fa-solid fa-address-book text-3xl mb-3"></i>
+          <p class="font-semibold">My Contacts</p>
+        </a>
+
+        <a th:href="@{/user/profile}"
+           class="group bg-purple-600 hover:bg-purple-700 text-white rounded-2xl p-5 text-center shadow-lg transition duration-300 hover:scale-105">
+          <i class="fa-solid fa-user text-3xl mb-3"></i>
+          <p class="font-semibold">Profile</p>
+        </a>
+
+        <a th:href="@{/contact}"
+           class="group bg-orange-500 hover:bg-orange-600 text-white rounded-2xl p-5 text-center shadow-lg transition duration-300 hover:scale-105">
+          <i class="fa-solid fa-comment-dots text-3xl mb-3"></i>
+          <p class="font-semibold">Feedback</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Account Overview -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+      <!-- Profile Summary -->
+      <div class="lg:col-span-1 bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-6">
+        <div class="text-center">
+          <img
+            th:src="${#strings.isEmpty(loggedInUser.profilePic)
+                     ? '/images/defaultimage.png'
+                     : loggedInUser.profilePic}"
+            onerror="this.onerror=null; this.src='/images/defaultimage.png';"
+            class="w-24 h-24 rounded-full mx-auto border-4 border-white shadow-xl object-cover bg-white"
+            alt="Profile"
+          />
+
+          <h3 class="text-2xl font-bold text-gray-800 dark:text-white mt-4"
+              th:text="${loggedInUser.name}">Yogesh Shukla</h3>
+
+          <p class="text-gray-500 dark:text-gray-400 mt-1"
+             th:text="${loggedInUser.email}">user@example.com</p>
+
+          <p class="text-gray-600 dark:text-gray-300 mt-4"
+             th:text="${loggedInUser.about}">
+            Smart Contact Manager User
+          </p>
+        </div>
+      </div>
+
+      <!-- Recent Activity Placeholder -->
+      <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl shadow-xl p-6">
+        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">
+          Recent Activity
+        </h3>
+
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center">
+              <i class="fa-solid fa-user-plus text-blue-600"></i>
+            </div>
+            <p class="text-gray-700 dark:text-gray-200">
+              Added new contacts and updated profile information.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center">
+              <i class="fa-solid fa-star text-yellow-500"></i>
+            </div>
+            <p class="text-gray-700 dark:text-gray-200">
+              Mark your most important contacts as favorites.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-700">
+            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+              <i class="fa-solid fa-file-export text-green-600"></i>
+            </div>
+            <p class="text-gray-700 dark:text-gray-200">
+              Export your contacts anytime in one click.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  console.log('Dashboard loaded successfully');
+</script>
+
+</body>
 </html>

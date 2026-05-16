@@ -9,13 +9,13 @@
   >
     <a
     data-th-href="@{/user/profile}"
-      class="flex flex-col items-center ps-2.5 mb-8"
+    class="flex flex-col items-center ps-2.5 mb-8 pt-6"
     >
     <img
    th:src="${#strings.isEmpty(loggedInUser.profilePic)
-            ? '/images/default.png'
+            ? '/images/defaultimage.png'
             : loggedInUser.profilePic}"
-   onerror="this.onerror=null; this.src='/images/default.png';"
+   onerror="this.onerror=null; this.src='/images/defaultimage.png';"
    class="h-16 me-3 sm:h-24 shadow-md rounded-full cursor-pointer"
    alt="Profile"
 />

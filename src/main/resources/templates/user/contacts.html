@@ -119,14 +119,15 @@
                       </a>
 
                       <!-- Website Link -->
+                      <!-- Website Link - Purple -->
                       <a th:if="*{websiteLink}" th:href="*{websiteLink}" target="_blank"
-                        class="text-gray-500 hover:text-blue-600">
+                        class="text-purple-600 hover:text-purple-800 transition-colors duration-200">
                         <i class="fa-solid fa-link text-sm"></i>
                       </a>
 
-                      <!-- LinkedIn Link -->
+                      <!-- LinkedIn Link - LinkedIn Blue -->
                       <a th:if="*{linkedInLink}" th:href="*{linkedInLink}" target="_blank"
-                        class="text-gray-500 hover:text-blue-700">
+                        class="text-blue-700 hover:text-blue-900 transition-colors duration-200">
                         <i class="fa-brands fa-linkedin text-sm"></i>
                       </a>
 
@@ -134,25 +135,22 @@
                   </td>
                   <td class="px-6 py-4">
                     <div>
-                      <!-- <a data-th-href="@{'/user/contacts/delete/'+*{id}}">
-                          <i class="fa-solid w-6 h-6 fa-trash"></i>
-                        </a> -->
-
-                      <!-- delete contact
-                        <a data-th-href="@{'/user/contacts/delete/'+*{id}}">
-                          <i class="fa-solid w-6 h-6 fa-trash"></i>
-                        </a> -->
-
                       <!-- delete contact -->
-                      <button th:onclick="deleteContact([[${c.id}]])">
+                    
+                      <button th:onclick="deleteContact([[${c.id}]])"
+                        class="text-red-600 hover:text-red-800 transition-colors duration-200">
                         <i class="fa-solid w-6 h-6 fa-trash"></i>
                       </button>
-                      <!-- update contact -->
-                      <a data-th-href="@{'/user/contacts/view/'+*{id}}">
-                        <i class="fa-solid w-6 h-6 fa-pen"></i></a>
 
-                      <!-- viewcontact -->
-                      <button th:attr="onclick=|loadContactdata('${c.id}')|">
+                      <!-- Update Contact - Blue -->
+                      <a data-th-href="@{'/user/contacts/view/'+*{id}}"
+                        class="text-blue-600 hover:text-blue-800 transition-colors duration-200">
+                        <i class="fa-solid w-6 h-6 fa-pen"></i>
+                      </a>
+
+                      <!-- View Contact - Green -->
+                      <button th:attr="onclick=|loadContactdata('${c.id}')|"
+                        class="text-green-600 hover:text-green-800 transition-colors duration-200">
                         <i class="fa-solid fa-eye"></i>
                       </button>
                     </div>
